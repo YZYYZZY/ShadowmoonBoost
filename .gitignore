@@ -1,0 +1,16 @@
+# 依赖与构建产物（可随时重建）
+node_modules/
+dist/
+target/
+
+*.log
+.DS_Store
+Thumbs.db
+
+# 单元测试临时目录
+src-tauri/.test-tmp/
+
+# Tauri 生成物
+src-tauri/gen/
+# 构建前移走的旧产物
+dist.bak-*/

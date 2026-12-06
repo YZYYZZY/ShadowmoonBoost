@@ -1,0 +1,26 @@
+[package]
+name = "shadowmoon-boost"
+version = "0.3.0"
+description = "Shadowmoon Boost"
+authors = ["Shadowmoon"]
+edition = "2021"
+
+[lib]
+name = "shadowmoon_boost_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 本地协作总线（可缺省：总线不在时静默降级，不影响单机使用）
+shadowmoon-bus = { path = "../../../packages/bus" }
+shadowmoon-covenant = { path = "../../../packages/covenant-rs" }
+
+[profile.release]
+strip = true
+lto = true
